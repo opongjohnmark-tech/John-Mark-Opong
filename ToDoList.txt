@@ -1,0 +1,74 @@
+public class ToDoList {
+    private TaskNode head;
+
+    // Add task to the end of the list
+    public void addTask(String title) {
+        TaskNode newNode = new TaskNode(title);
+
+        if (head == null) {
+            head = newNode;
+        } else {
+            TaskNode current = head;
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newNode;
+        }
+
+        System.out.println("\nTask added!\n");
+    }
+
+    // Delete task by title
+    public void deleteTask(String title) {
+        if (head == null) {
+            System.out.println("\nNo tasks to delete.\n");
+            return;
+        }
+
+        if (head.title.equalsIgnoreCase(title)) {
+            head = head.next;
+            System.out.println("\nTask deleted!\n");
+            return;
+        }
+
+        TaskNode current = head;
+        while (current.next != null && !current.next.title.equalsIgnoreCase(title)) {
+            current = current.next;
+        }
+
+        if (current.next == null) {
+            System.out.println("\nTask not found.\n");
+        } else {
+            current.next = current.next.next;
+            System.out.println("\nTask deleted!\n");
+        }
+    }
+
+    // Print all tasks
+    public void printTasks() {
+        if (head == null) {
+            System.out.println("\nNo tasks found.\n");
+            return;
+        }
+
+        System.out.println("\nYour Tasks:");
+        TaskNode current = head;
+        while (current != null) {
+            System.out.println("- " + current.title);
+            current = current.next;
+        }
+        System.out.println();
+    }
+
+
+    public boolean contains(String title) {
+        TaskNode current = head;
+        while (current != null) {
+            if (current.title.equalsIgnoreCase(title)) {
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
+}
